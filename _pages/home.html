@@ -24,6 +24,12 @@ description: "Nan Li is a Ph.D. student in Robotics at Georgia Tech working on m
         <a class="cv-link" href="/cv/">CV</a>
         <a class="cv-link" href="/contact/">Contact</a>
       </p>
+      <p class="cv-social">
+        {% if site.author.email %}<a href="mailto:{{ site.author.email }}" aria-label="Email" data-tip="Email">{% include icon.html name='mail' %}</a>{% endif %}
+        {% if site.author.googlescholar %}<a href="{{ site.author.googlescholar }}" target="_blank" rel="noopener" aria-label="Google Scholar" data-tip="Google Scholar">{% include icon.html name='scholar' %}</a>{% endif %}
+        {% if site.author.linkedin %}<a href="https://www.linkedin.com/in/{{ site.author.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn">{% include icon.html name='linkedin' %}</a>{% endif %}
+        {% if site.author.github %}<a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub">{% include icon.html name='github' %}</a>{% endif %}
+      </p>
     </div>
     {% comment %} Tech Tower in coloured pencil: a cut-out drawing on a transparent ground {% endcomment %}
     <div class="cv-hero__art">

@@ -150,9 +150,11 @@ svg.icon{ display:inline-block; position:static; width:1.1em; height:1.1em; marg
   .author__urls a{ margin:0 !important; padding:0 !important; }
 }
 @media (max-width:924px){   /* the list is a menu under "Follow" */
+  .sidebar{ position:relative; z-index:20; }   /* the menu lies over the page: the sidebar is a layer of its own, and the text after it would otherwise be painted on top */
   .author__urls{ border:1px solid var(--line-2) !important; border-radius:var(--radius) !important; box-shadow:0 8px 30px rgba(90,70,50,.14) !important; padding:.6em .9em !important; }
   .author__urls::before,.author__urls::after{ display:none !important; }
-  .author__urls li{ padding:.3em 0; }
+  .author__urls li{ padding:.42em 0; margin:0; }
+  .author__urls a{ margin:0 !important; padding:0 !important; }   /* even rows */
 }
 
 /* "Follow" button (small screens) */
@@ -358,6 +360,25 @@ svg.icon{ display:inline-block; position:static; width:1.1em; height:1.1em; marg
   margin:.16em 0 0 -.04em;
   font-size:clamp(3rem,min(8.2vw,14.5vh),6.4rem); font-weight:400; letter-spacing:-.03em; line-height:.96;
 }
+/* Where else to find me: a row of icons under the links */
+.cv-social{ display:flex; gap:6px; margin:1.5em 0 0 -9px; }
+.cv-social a{
+  position:relative; display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px;
+  border-radius:50%; color:var(--text-2); text-decoration:none;
+  transition:color .2s ease, background .2s ease;
+}
+.cv-social svg.icon{ width:20px; height:20px; }
+.cv-social a:hover,.cv-social a:focus-visible{ color:var(--accent); background:var(--bg-2); }
+.cv-social a::after{   /* the name appears on hover and focus */
+  content:attr(data-tip);
+  position:absolute; left:50%; top:calc(100% + 4px); transform:translate(-50%,-3px);
+  padding:4px 8px; border-radius:6px; background:var(--text); color:#fff;
+  font-size:.66rem; font-weight:500; letter-spacing:.06em; text-transform:uppercase; line-height:1.2; white-space:nowrap;
+  opacity:0; pointer-events:none; z-index:5;
+  transition:opacity .15s ease, transform .15s ease;
+}
+.cv-social a:hover::after,.cv-social a:focus-visible::after{ opacity:1; transform:translate(-50%,0); }
+
 /* Under the name: what a click does */
 .cv-hint{
   display:inline-flex; align-items:center; gap:.6em; margin:1.1em 0 0; cursor:pointer;
@@ -604,6 +625,7 @@ svg.icon{ display:inline-block; position:static; width:1.1em; height:1.1em; marg
 .cv-hero__text > :nth-child(3){ animation-delay:.12s; }
 .cv-hero__text > :nth-child(4){ animation-delay:.18s; }
 .cv-hero__text > :nth-child(5){ animation-delay:.26s; }
+.cv-hero__text > :nth-child(6){ animation-delay:.32s; }
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
