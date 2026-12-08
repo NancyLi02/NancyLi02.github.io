@@ -326,7 +326,7 @@ svg.icon{ display:inline-block; position:static; width:1.1em; height:1.1em; marg
 /* Tech Tower in coloured pencil (images/cover/tech-tower.webp): a cut-out drawing, no frame and no ground.
    As large as the width allows and the height of the window leaves room for. */
 .cv-hero__art{
-  width:min(clamp(260px,33vw,510px), calc((100vh - 4.5rem - 140px) * 0.782));
+  width:min(clamp(220px,26vw,400px), calc((100vh - 4.5rem - 210px) * 0.782));
   margin-right:clamp(0px,4vw,84px);
 }
 .cv-hero__art img{
@@ -349,14 +349,14 @@ svg.icon{ display:inline-block; position:static; width:1.1em; height:1.1em; marg
 
 @media (max-width:860px){   /* one column: the text, the tower under it, then the arrow; as tall as it needs */
   .cv-hero{ display:block; min-height:0; padding:clamp(24px,5vh,48px) 0 28px; }
-  .cv-hero__art{ width:min(72vw,310px); margin:30px auto 0; }
+  .cv-hero__art{ width:min(62vw,260px); margin:30px auto 0; }
   .cv-more{ position:static; transform:none; margin:26px 0 0; }
 }
 
 .cv-label{ margin:0; }
 .cv-name{
   margin:.16em 0 0 -.04em;
-  font-size:clamp(3.8rem,min(11vw,19vh),8.6rem); font-weight:400; letter-spacing:-.03em; line-height:.96;
+  font-size:clamp(3rem,min(8.2vw,14.5vh),6.4rem); font-weight:400; letter-spacing:-.03em; line-height:.96;
 }
 /* Under the name: what a click does */
 .cv-hint{
@@ -390,7 +390,7 @@ svg.icon{ display:inline-block; position:static; width:1.1em; height:1.1em; marg
 .cv-flip.is-flipped:hover .cv-flip__card{ transform:rotateX(166deg); }
 .cv-lead{
   max-width:24em; margin:1.3em 0 0;
-  font-size:clamp(1.2rem,min(2vw,3.5vh),1.6rem); font-weight:400; line-height:1.4; letter-spacing:-.005em;
+  font-size:clamp(1.05rem,min(1.6vw,2.9vh),1.3rem); font-weight:400; line-height:1.45; letter-spacing:-.005em;
   color:var(--text-2);
 }
 .cv-lead strong{ font-weight:500; color:var(--text); }
@@ -399,7 +399,7 @@ svg.icon{ display:inline-block; position:static; width:1.1em; height:1.1em; marg
 .cv-link{
   display:inline-flex; align-items:center; gap:.5em; padding-bottom:5px;
   border-bottom:1px solid var(--line);
-  font-size:1rem; font-weight:500; color:var(--text); text-decoration:none;
+  font-size:.92rem; font-weight:500; color:var(--text); text-decoration:none;
   transition:color .2s ease, border-color .2s ease;
 }
 .cv-link .icon{ transition:transform .25s var(--ease); }
