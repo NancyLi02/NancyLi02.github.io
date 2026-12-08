@@ -1,6 +1,6 @@
 {%- comment -%}
 A line icon as inline SVG (24 x 24 grid, drawn with the text colour). Use: include icon.html name='paper'
-Names: abstract, paper, website, code (= github), video, dataset, link, pin, mail, scholar, linkedin, github, arrow, arrow-out.
+Names: abstract, paper, website, code (= github), video, dataset, link, pin, mail, scholar, linkedin, github, arrow, arrow-out, arrow-down, turn.
 Shapes from Feather (MIT) and Lucide (ISC).
 {%- endcomment -%}
 <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -17,6 +17,8 @@ Shapes from Feather (MIT) and Lucide (ISC).
 {%- when 'scholar' -%}<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
 {%- when 'linkedin' -%}<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
 {%- when 'arrow' -%}<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+{%- when 'arrow-down' -%}<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>
+{%- when 'turn' -%}<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
 {%- when 'arrow-out' -%}<line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
 {%- endcase -%}
 </svg>

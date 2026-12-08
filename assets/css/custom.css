@@ -316,20 +316,57 @@ svg.icon{ display:inline-block; position:static; width:1.1em; height:1.1em; marg
 .cover{ overflow:hidden; }
 .cv-wrap{ max-width:1280px; margin:0 auto; padding:0 1.15em; }
 
-.cv-hero{ position:relative; isolation:isolate; padding:clamp(48px,9.5vh,130px) 0 clamp(40px,6.5vh,80px); }
-.cv-hero::before{   /* a field of dots that fades out */
-  content:""; position:absolute; z-index:-1; top:0; bottom:0; right:-10vw; width:min(70vw,900px);
-  background-image:radial-gradient(circle, var(--dot) 1.3px, transparent 1.7px);
-  background-size:16px 16px;
-  -webkit-mask-image:radial-gradient(ellipse 60% 62% at 62% 46%, #000 0%, rgba(0,0,0,.5) 45%, transparent 75%);
-          mask-image:radial-gradient(ellipse 60% 62% at 62% 46%, #000 0%, rgba(0,0,0,.5) 45%, transparent 75%);
-  pointer-events:none;
+/* The first screen: the name on the left, Tech Tower on the right, an arrow down to the work */
+.cv-hero{
+  position:relative; isolation:isolate;
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:clamp(24px,4vw,72px);
+  min-height:calc(100vh - 4.5rem); min-height:calc(100svh - 4.5rem);   /* the window less the bar on top */
+  padding:clamp(16px,3vh,44px) 0 clamp(88px,12vh,120px);
 }
+/* Tech Tower in coloured pencil (images/cover/tech-tower.webp): a cut-out drawing, no frame and no ground.
+   As large as the width allows and the height of the window leaves room for. */
+.cv-hero__art{
+  width:min(clamp(260px,33vw,510px), calc((100vh - 4.5rem - 140px) * 0.782));
+  margin-right:clamp(0px,4vw,84px);
+}
+.cv-hero__art img{
+  display:block; width:100%; height:auto; margin:0;
+  animation:cv-art 1.6s cubic-bezier(.2,.7,.2,1) .3s backwards;
+}
+@keyframes cv-art{ from{ opacity:0; transform:translateY(14px) scale(.985); } }
+
+/* Down to the work */
+.cv-more{
+  position:absolute; left:50%; bottom:clamp(20px,4vh,40px); transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:.55em;
+  font-size:.7rem; font-weight:500; letter-spacing:.15em; text-transform:uppercase; color:var(--text-2); text-decoration:none;
+  transition:color .2s ease;
+}
+.cv-more:hover{ color:var(--accent); text-decoration:none; }
+.cv-more svg.icon{ width:22px; height:22px; animation:cv-bob 1.7s ease-in-out infinite; }
+@keyframes cv-bob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(8px); } }
+.cv-reel{ scroll-margin-top:5.4rem; }
+
+@media (max-width:860px){   /* one column: the text, the tower under it, then the arrow; as tall as it needs */
+  .cv-hero{ display:block; min-height:0; padding:clamp(24px,5vh,48px) 0 28px; }
+  .cv-hero__art{ width:min(72vw,310px); margin:30px auto 0; }
+  .cv-more{ position:static; transform:none; margin:26px 0 0; }
+}
+
 .cv-label{ margin:0; }
 .cv-name{
   margin:.16em 0 0 -.04em;
-  font-size:clamp(3.8rem,11vw,8.6rem); font-weight:400; letter-spacing:-.03em; line-height:.96;
+  font-size:clamp(3.8rem,min(11vw,19vh),8.6rem); font-weight:400; letter-spacing:-.03em; line-height:.96;
 }
+/* Under the name: what a click does */
+.cv-hint{
+  display:inline-flex; align-items:center; gap:.6em; margin:1.1em 0 0; cursor:pointer;
+  font-size:.7rem; font-weight:500; letter-spacing:.15em; text-transform:uppercase; color:var(--text-3);
+  transition:color .2s ease;
+}
+.cv-hint:hover,.cv-flip:hover ~ .cv-hint{ color:var(--accent); }
+.cv-hint svg.icon{ width:1.25em; height:1.25em; }
+
 /* The name turns over on a click: English on the front, Chinese on the back (assets/js/cover.js) */
 .cv-flip{
   display:inline-block; margin:0; padding:0; border:0; border-radius:0; background:none; cursor:pointer;
@@ -352,8 +389,8 @@ svg.icon{ display:inline-block; position:static; width:1.1em; height:1.1em; marg
 .cv-flip.is-flipped .cv-flip__card{ transform:rotateX(180deg); }
 .cv-flip.is-flipped:hover .cv-flip__card{ transform:rotateX(166deg); }
 .cv-lead{
-  max-width:27em; margin:1.15em 0 0;
-  font-size:clamp(1.2rem,2vw,1.6rem); font-weight:400; line-height:1.4; letter-spacing:-.005em;
+  max-width:24em; margin:1.3em 0 0;
+  font-size:clamp(1.2rem,min(2vw,3.5vh),1.6rem); font-weight:400; line-height:1.4; letter-spacing:-.005em;
   color:var(--text-2);
 }
 .cv-lead strong{ font-weight:500; color:var(--text); }
@@ -562,10 +599,11 @@ svg.icon{ display:inline-block; position:static; width:1.1em; height:1.1em; marg
 /* ---- Motion (subtle) ------------------------------------------------ */
 @keyframes fadeIn{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;} }
 .page__content > *{ animation:fadeIn .5s var(--ease) both; }
-.cv-hero > *{ animation:fadeIn .7s var(--ease) both; }
-.cv-hero > :nth-child(2){ animation-delay:.06s; }
-.cv-hero > :nth-child(3){ animation-delay:.14s; }
-.cv-hero > :nth-child(4){ animation-delay:.22s; }
+.cv-hero__text > *{ animation:fadeIn .7s var(--ease) both; }
+.cv-hero__text > :nth-child(2){ animation-delay:.06s; }
+.cv-hero__text > :nth-child(3){ animation-delay:.12s; }
+.cv-hero__text > :nth-child(4){ animation-delay:.18s; }
+.cv-hero__text > :nth-child(5){ animation-delay:.26s; }
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }

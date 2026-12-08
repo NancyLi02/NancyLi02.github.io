@@ -6,25 +6,33 @@ description: "Nan Li is a Ph.D. student in Robotics at Georgia Tech working on m
 
 <div class="cv-wrap">
   <section class="cv-hero">
-    <p class="cv-label">Ph.D. Student &middot; Robotics &middot; Georgia Tech</p>
-    <h1 class="cv-name">
-      <button type="button" class="cv-flip" aria-pressed="false" title="Click to turn my name over">
-        <span class="cv-flip__card">
-          <span class="cv-flip__face cv-flip__face--en">Nan Li</span>
-          <span class="cv-flip__face cv-flip__face--zh" lang="zh-Hans" aria-hidden="true">黎楠</span>
-        </span>
-      </button>
-    </h1>
-    <p class="cv-lead">My ultimate goal is to make <span class="cv-nobr">multi-robot</span> collaboration <strong>fully decentralized, highly efficient, and intelligent</strong>, and to integrate <span class="cv-nobr">multi-robot</span> systems into human life.</p>
-    <p class="cv-links">
-      <a class="cv-link cv-link--main" href="/about/">About me {% include icon.html name='arrow' %}</a>
-      <a class="cv-link" href="/research/">Research</a>
-      <a class="cv-link" href="/cv/">CV</a>
-      <a class="cv-link" href="/contact/">Contact</a>
-    </p>
+    <div class="cv-hero__text">
+      <p class="cv-label">Ph.D. Student &middot; Robotics &middot; Georgia Tech</p>
+      <h1 class="cv-name">
+        <button type="button" class="cv-flip" aria-pressed="false" aria-describedby="cv-hint">
+          <span class="cv-flip__card">
+            <span class="cv-flip__face cv-flip__face--en">Nan Li</span>
+            <span class="cv-flip__face cv-flip__face--zh" lang="zh-Hans" aria-hidden="true">黎楠</span>
+          </span>
+        </button>
+      </h1>
+      <p class="cv-hint" id="cv-hint">{% include icon.html name='turn' %} <span data-en="Click to see my name in Chinese" data-zh="Click to see my name in English">Click to see my name in Chinese</span></p>
+      <p class="cv-lead">My ultimate goal is to make <span class="cv-nobr">multi-robot</span> collaboration <strong>fully decentralized, highly efficient, and intelligent</strong>, and to integrate <span class="cv-nobr">multi-robot</span> systems into human life.</p>
+      <p class="cv-links">
+        <a class="cv-link cv-link--main" href="/about/">About me {% include icon.html name='arrow' %}</a>
+        <a class="cv-link" href="/research/">Research</a>
+        <a class="cv-link" href="/cv/">CV</a>
+        <a class="cv-link" href="/contact/">Contact</a>
+      </p>
+    </div>
+    {% comment %} Tech Tower in coloured pencil: a cut-out drawing on a transparent ground {% endcomment %}
+    <div class="cv-hero__art">
+      <img src="/images/cover/tech-tower.webp?v=3" alt="A coloured-pencil drawing of Tech Tower at Georgia Tech" width="880" height="1126">
+    </div>
+    <a class="cv-more" href="#work"><span>Selected work</span>{% include icon.html name='arrow-down' %}</a>
   </section>
 
-  <section class="cv-reel" aria-label="Selected work">
+  <section class="cv-reel" id="work" aria-label="Selected work">
     <div class="cv-reel__head">
       <span>Selected work</span>
       <a href="/research/">All research {% include icon.html name='arrow' %}</a>
@@ -54,4 +62,4 @@ description: "Nan Li is a Ph.D. student in Robotics at Georgia Tech working on m
   </section>
 </div>
 
-<script src="/assets/js/cover.js?v=1" defer></script>
+<script src="/assets/js/cover.js?v=2" defer></script>
