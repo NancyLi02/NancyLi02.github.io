@@ -13,7 +13,7 @@ name: &name 'Nan Li'
 description: &description "Nan Li - Ph.D. Student in Mechanical Engineering at Georgia Tech"
 url: https://NancyLi02.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl: "" # the subpath of your site, e.g. "/blog"
-last_updated: "September 13, 2026" # shown in site footer; update when you change content
+last_updated: "December 8, 2026" # shown in site footer; update when you change content
 repository: "NancyLi02/NancyLi02.github.io"
 teaser: # filename of teaser fallback teaser image placed in /images/, .e.g. "500x300.png"
 breadcrumbs: false # true, false (default)
@@ -85,7 +85,7 @@ author:
   location: "Atlanta, Georgia"
   employer:
   email: "nanli02@outlook.com"
-  googlescholar: "https://scholar.google.com/citations?user=i37975QAAAAJ&hl=en"
+  googlescholar: "https://scholar.google.com/citations?user=Ul0hr6gAAAAJ&hl=en"
   linkedin: "nan-li-967034368"
   researchgate:
   uri:
@@ -143,6 +143,7 @@ exclude:
   - node_modules
   - package.json
   - tmp
+  - tools
   - vendor
 keep_files:
   - .git

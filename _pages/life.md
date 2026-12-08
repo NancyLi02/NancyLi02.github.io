@@ -5,121 +5,50 @@ permalink: /life/
 author_profile: true
 ---
 
-## Hobbies
+<p class="lf-hobbies">Hiking &middot; Travel &middot; Photography &middot; Puppy parent</p>
 
-<p class="hobbies">
-  <span class="hobby">🥾 Hiking</span>
-  <span class="hobby">🌍 Travel</span>
-  <span class="hobby">📷 Photography</span>
-  <span class="hobby">🐶 Puppy Parent</span>
-</p>
+<h2 class="rs-h" id="hello-world">Hello, World!</h2>
 
-<style>
-  /* ---- Hobby pills (warm, low-saturation) ---- */
-  .hobbies{ display:flex; flex-wrap:wrap; gap:9px; margin:.5em 0 1.2em; }
-  .hobby{
-    padding:6px 14px; border-radius:980px; font-size:.95em; font-weight:500;
-    color:#7c4e2f; background:#f7f2ec; border:1px solid #ebe3d8;
-    transition:background .2s ease;
-  }
-  .hobby:hover{ background:#f0e8de; }
+<p class="rs-lede">The places I have been are lit. Click the map to move closer; the lights with a ring have photos.</p>
 
-  /* ---- Masonry photo wall (natural ratios, modest size) ---- */
-  .masonry { column-count: 4; column-gap: 12px; }
-  @media (max-width: 1024px) { .masonry { column-count: 3; } }
-  @media (max-width: 760px)  { .masonry { column-count: 2; } }
-  @media (max-width: 480px)  { .masonry { column-count: 1; } }
-
-  .masonry img,
-  .masonry .continue-card {
-    width: 100%;
-    display: inline-block;
-    margin: 0 0 12px;
-    border-radius: 12px;
-    break-inside: avoid;
-  }
-  .masonry img {
-    height: auto;
-    border: 1px solid #ebe3d8;
-    transition: transform 0.35s cubic-bezier(.4,0,.2,1);
-  }
-  .masonry img:hover { transform: scale(1.015); }
-
-  .continue-card {
-    background: #f7f2ec;
-    color: #847668; font-size: .98em; font-style: italic;
-    text-align: center; padding: 44px 16px;
-    display: flex; align-items: center; justify-content: center;
-    border: 1px solid #ebe3d8;
-  }
-
-  /* ---- Luka gallery ---- */
-  .luka-intro{
-    display:flex; gap:14px; align-items:flex-start;
-    padding:16px 20px; margin:12px 0 20px;
-    border-radius:16px;
-    background:#f7f2ec; border:1px solid #ebe3d8;
-    line-height:1.6; color:#3a332c;
-  }
-  .luka-intro .paw{ font-size:1.7em; line-height:1; }
-  .luka-intro b{ font-weight:600; }
-  .luka-intro .bday{ color:#847668; font-size:.93em; margin-top:4px; }
-  .luka-intro a{ color:#96613d; }
-
-  .luka-wall{ column-count:4; column-gap:12px; }
-  @media (max-width:1024px){ .luka-wall{ column-count:3; } }
-  @media (max-width:760px){ .luka-wall{ column-count:2; } }
-  @media (max-width:480px){ .luka-wall{ column-count:1; } }
-
-  .luka-wall figure{
-    margin:0 0 12px; break-inside:avoid; display:inline-block; width:100%;
-  }
-  .luka-wall img{
-    width:100%; height:auto; display:block;
-    border-radius:12px; border:1px solid #ebe3d8;
-    transition:transform .35s cubic-bezier(.4,0,.2,1);
-  }
-  .luka-wall figure:hover img{ transform:scale(1.015); }
-  .luka-wall figcaption{
-    margin-top:6px; font-size:.86em; color:#847668; font-weight:500;
-    padding-left:2px;
-  }
-</style>
-
-## Hello, World!
-
-<div class="masonry">
-  <img loading="lazy" decoding="async" src="/images/UK1.jpg" alt="UK Travel 1">
-  <img loading="lazy" decoding="async" src="/images/UK2.jpg" alt="UK Travel 2">
-  <img loading="lazy" decoding="async" src="/images/SG1.jpg" alt="Singapore Travel 1">
-  <img loading="lazy" decoding="async" src="/images/SG2.jpg" alt="Singapore Travel 2">
-  <img loading="lazy" decoding="async" src="/images/1.jpg" alt="1">
-  <img loading="lazy" decoding="async" src="/images/2.jpg" alt="2">
-  <img loading="lazy" decoding="async" src="/images/3.jpg" alt="3">
-  <img loading="lazy" decoding="async" src="/images/4.jpg" alt="4">
-  <img loading="lazy" decoding="async" src="/images/5.jpg" alt="5">
-  <img loading="lazy" decoding="async" src="/images/cali1.jpg" alt="California">
-  <img loading="lazy" decoding="async" src="/images/olando1.jpg" alt="Orlando">
-  <img loading="lazy" decoding="async" src="/images/HWI1.jpg" alt="Hawaii 1">
-  <img loading="lazy" decoding="async" src="/images/HWI2.jpg" alt="Hawaii 2">
-
-  <div class="continue-card">…to be continued</div>
+<!-- The map is a drawing (_includes/worldmap.svg, made from _data/places.yml): dots of land, dim where I have not been, lit
+     in the provinces and around the places I have been; a world layer and one layer per close-up. Each place is also a
+     light laid over the drawing. assets/js/life.js places the lights, moves between the world and the close-ups, and
+     shows the photos. -->
+<div class="lf-map" id="life-map">
+  <div class="lf-map__view">
+    {% include worldmap.svg %}
+    <div class="lf-map__marks">
+      {% for c in site.data.places %}{% for p in c.places %}
+        <button type="button" id="place-{{ p.name | slugify }}" class="lf-dot lf-dot--{{ p.label | default: 'right' }}{% if p.photos %} lf-dot--photos{% endif %}" data-lat="{{ p.lat }}" data-lon="{{ p.lon }}" data-name="{{ p.name }}" data-country="{{ c.country }}" data-zoom="{{ p.zoom | default: c.zoom }}" data-photos="{{ p.photos | join: '|' }}" aria-label="{{ p.name }}{% if p.photos %}, {{ p.photos | size }} {% if p.photos.size == 1 %}photo{% else %}photos{% endif %}{% endif %}">
+          <span class="lf-dot__mark" aria-hidden="true"></span><span class="lf-dot__name" aria-hidden="true">{{ p.name }}</span>
+        </button>
+      {% endfor %}{% endfor %}
+    </div>
+    <button type="button" class="lf-map__back" hidden>{% include icon.html name='arrow' %} World</button>
+  </div>
+  <figure class="lf-card" id="life-card" hidden>
+    <button type="button" class="lf-card__photo" aria-label="Next photo">
+      <img alt="">
+      <span class="lf-card__ticks" aria-hidden="true"></span>
+    </button>
+    <figcaption><span class="lf-card__name"></span><span class="lf-card__meta"></span></figcaption>
+  </figure>
 </div>
 
-## 🐶 Meet Luka
+<h2 class="rs-h" id="meet-luka">Meet Luka</h2>
 
-<div class="luka-intro">
-  <span class="paw">🐾</span>
+<div class="lf-luka">
+  <figure>
+    <img id="luka-photo" width="1050" height="1400" alt="Luka" data-photos="{% for l in site.data.luka %}{{ l.file }}={{ l.age }}{% unless forloop.last %}|{% endunless %}{% endfor %}">
+    <noscript><img src="/images/Luka/{{ site.data.luka.last.file }}" width="1050" height="1400" alt="Luka at {{ site.data.luka.last.age }}"></noscript>
+    <figcaption id="luka-age">Luka</figcaption>
+  </figure>
   <div>
-    This is <b>Luka</b>, my golden retriever and my favorite research break. 🥰 Here he is growing up, month by month.
-    <div class="bday">🎂 Born March 20, 2026 &nbsp;·&nbsp; Based in Atlanta — if you have a pup too, let's set up a <b>playdate with Luka</b>! 🐕</div>
+    <p>This is <strong>Luka</strong>, my golden retriever and my favorite research break.</p>
+    <p>Born March 20, 2026, and based in Atlanta. If you have a pup too, let's set up a <strong>playdate with Luka</strong>!</p>
+    <p class="lf-luka__note">He has a different photo here on every visit.</p>
   </div>
 </div>
 
-<div class="luka-wall">
-  <figure><img loading="lazy" decoding="async" src="/images/Luka/2m.jpg" alt="Luka at 2 months"><figcaption>2 months</figcaption></figure>
-  <figure><img loading="lazy" decoding="async" src="/images/Luka/3m.jpg" alt="Luka at 3 months"><figcaption>3 months</figcaption></figure>
-  <figure><img loading="lazy" decoding="async" src="/images/Luka/4month.jpg" alt="Luka at 4 months"><figcaption>4 months</figcaption></figure>
-  <figure><img loading="lazy" decoding="async" src="/images/Luka/5m.jpg" alt="Luka at 5 months"><figcaption>5 months</figcaption></figure>
-  <figure><img loading="lazy" decoding="async" src="/images/Luka/6m.jpg" alt="Luka at 6 months"><figcaption>6 months</figcaption></figure>
-</div>
+<script src="/assets/js/life.js?v=3" defer></script>

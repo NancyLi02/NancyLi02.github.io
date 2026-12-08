@@ -1,37 +1,26 @@
 {% comment %}
-Simple project card
+One project of the research page: thumbnail on the left, title, description and link on the right.
 Params:
 - id (required)
 - title (required)
 - desc (optional)  # short description
 - video (optional) # local .mp4 or youtube embed url
+- thumb (optional) # still image for a YouTube video
 - img (optional)   # fallback image
-- video_external (optional) # external link button
+- video_external (optional) # external link
+Styles: /assets/css/custom.css (Research page)
 {% endcomment %}
 
-<!-- Card styling centralized in /assets/css/custom.css -->
+<article class="rs-item" id="proj-{{ include.id }}">
+  <div class="rs-media">
+    {% include research_media.html title=include.title video=include.video video_external=include.video_external thumb=include.thumb img=include.img img_alt='project media' %}
+  </div>
 
-<div class="proj-card" id="proj-{{ include.id }}">
-  <div class="proj-media">
-    {% if include.video %}
-      {% assign v = include.video | downcase %}
-      {% if v contains 'youtube.com' or v contains 'youtu.be' or v contains 'embed' %}
-        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;border:1px solid #eee">
-          <iframe src="{{ include.video }}" title="video" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allowfullscreen></iframe>
-        </div>
-      {% else %}
-        <video src="{{ include.video }}" controls playsinline></video>
-      {% endif %}
-    {% elsif include.img %}
-      <img src="{{ include.img }}" alt="project media">
+  <div class="rs-body">
+    <h3 class="rs-title">{{ include.title }}</h3>
+    {% if include.desc %}<p class="rs-desc">{{ include.desc }}</p>{% endif %}
+    {% if include.video_external %}
+      <p class="rs-links"><a class="rs-icon" href="{{ include.video_external }}" target="_blank" rel="noopener" aria-label="Video" data-tip="Video">{% include icon.html name='video' %}</a></p>
     {% endif %}
   </div>
-
-  <div class="proj-body">
-    <div class="proj-title">{{ include.title }}</div>
-    {% if include.desc %}<div class="proj-desc">{{ include.desc }}</div>{% endif %}
-    <div class="proj-links">
-      {% if include.video_external %}<a href="{{ include.video_external }}" target="_blank">Video</a>{% endif %}
-    </div>
-  </div>
-</div>
+</article>

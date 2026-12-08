@@ -1,0 +1,13 @@
+{
+  "name": "worldmap",
+  "private": true,
+  "type": "module",
+  "description": "Draws the dotted map of the Life page (_includes/worldmap.svg)",
+  "scripts": { "draw": "node gen.mjs" },
+  "dependencies": {
+    "d3-geo": "^3.1.1",
+    "js-yaml": "^4.1.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}

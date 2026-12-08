@@ -1,0 +1,42 @@
+# Tiles of the cover page's reel (_pages/home.md), in order. One of video (+ poster) or img; url is where a click goes.
+- title: Humanoid collaborative transport
+  meta: Ongoing
+  video: /videos/reel_carry.mp4
+  poster: /images/research/reel_carry.jpg
+  url: /research/#ongoing-project
+
+- title: Carrying and pouring as a team
+  meta: Ongoing
+  video: /videos/reel_pour.mp4
+  poster: /images/research/reel_pour.jpg
+  url: /research/#ongoing-project
+
+- title: Obstacle-aware task assignment and planning
+  meta: T-ASE 2026
+  img: /images/research/oath.jpg
+  url: /research/#pub-oath
+
+- title: Resilient task allocation and planning
+  meta: ICRA Workshop 2025
+  img: /images/research/resilient.jpg
+  url: /research/#pub-resilient
+
+- title: Singularity-free control allocation for tilt-rotor UAVs
+  meta: CASE 2023
+  img: /images/research/tiltrotor.jpg
+  url: /research/#pub-tiltrotor
+
+- title: Gait assistance for a soft ankle exosuit
+  meta: ICIRA 2023
+  img: /images/research/exosuit.jpg
+  url: /research/#pub-exosuit
+
+- title: TurtleBot mapping and navigation
+  meta: Demo
+  img: /images/research/slam.jpg
+  url: /research/#proj-slam
+
+- title: Vision and LiDAR navigation
+  meta: Demo
+  img: /images/research/multimodal.jpg
+  url: /research/#proj-multimodal

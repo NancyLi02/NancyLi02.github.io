@@ -1,5 +1,5 @@
 {% comment %}
-Reusable publication card component.
+One publication of the research page: thumbnail on the left, citation and links on the right.
 Parameters:
 - id
 - title
@@ -8,53 +8,36 @@ Parameters:
 - year
 - img (optional)
 - img_alt (optional)
-- video (optional: local .mp4 or YouTube embed URL)
+- video (optional: YouTube embed URL or local .mp4)
+- thumb (optional: still image for a YouTube video)
 - video_external (optional: a separate "Video" link)
 - abstract (optional)
-- website, paper, code, dataset, other_text+other_link (optional)
+- website, paper, code, dataset, other_text+other_link (optional; shown as icons, see icon.html)
+Styles: /assets/css/custom.css (Research page). Abstract toggle and video player: /assets/js/research.js
 {% endcomment %}
 
-<!-- Card styling centralized in /assets/css/custom.css -->
-
-<div class="pub-card" id="pub-{{ include.id }}">
-  <div class="pub-media">
-    {% if include.video %}
-      {% assign v = include.video | downcase %}
-      {% if v contains 'youtube.com' or v contains 'youtu.be' or v contains 'embed' %}
-        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;border:1px solid #eee">
-          <iframe src="{{ include.video }}" title="video" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allowfullscreen></iframe>
-        </div>
-      {% else %}
-        <video src="{{ include.video }}" controls playsinline></video>
-      {% endif %}
-    {% elsif include.img %}
-      <img src="{{ include.img }}" alt="{{ include.img_alt | default: 'figure' }}">
-    {% endif %}
+<article class="rs-item" id="pub-{{ include.id }}">
+  <div class="rs-media">
+    {% include research_media.html title=include.title video=include.video video_external=include.video_external thumb=include.thumb img=include.img img_alt=include.img_alt %}
   </div>
 
-  <div class="pub-body">
-    <div class="pub-title">{{ include.title }}</div>
-    <div class="pub-meta">
-      <span class="authors">
-        {{ include.authors | replace: 'Nan Li', '<strong>Nan Li</strong>' }}
-      </span><br/>
-      <span class="venue">{{ include.venue }}{% if include.year %}, {{ include.year }}{% endif %}</span>
-    </div>
+  <div class="rs-body">
+    <h3 class="rs-title">{{ include.title }}</h3>
+    <p class="rs-authors">{{ include.authors | replace: 'Nan Li', '<strong>Nan Li</strong>' }}</p>
+    <p class="rs-venue">{{ include.venue }}{% if include.year %}, {{ include.year }}{% endif %}</p>
 
-    <div class="pub-links">
-      {% if include.abstract %}
-        <button type="button" onclick="(function(){var a=document.getElementById('abs-{{ include.id }}'); a.style.display=(a.style.display==='block')?'none':'block';})()">Abstract</button>
-      {% endif %}
-      {% if include.paper %}<a href="{{ include.paper }}" target="_blank">Paper</a>{% endif %}
-      {% if include.website %}<a href="{{ include.website }}" target="_blank">Website</a>{% endif %}
-      {% if include.code %}<a href="{{ include.code }}" target="_blank">Code</a>{% endif %}
-      {% if include.video_external %}<a href="{{ include.video_external }}" target="_blank">Video</a>{% endif %}
-      {% if include.dataset %}<a href="{{ include.dataset }}" target="_blank">Dataset</a>{% endif %}
-      {% if include.other_text and include.other_link %}<a href="{{ include.other_link }}" target="_blank">{{ include.other_text }}</a>{% endif %}
-    </div>
+    <p class="rs-links">
+      {% if include.abstract %}<button type="button" class="rs-icon rs-toggle" aria-expanded="false" aria-controls="abs-{{ include.id }}" aria-label="Abstract" data-tip="Abstract">{% include icon.html name='abstract' %}</button>{% endif %}
+      {% if include.paper %}<a class="rs-icon" href="{{ include.paper }}" target="_blank" rel="noopener" aria-label="Paper" data-tip="Paper">{% include icon.html name='paper' %}</a>{% endif %}
+      {% if include.website %}<a class="rs-icon" href="{{ include.website }}" target="_blank" rel="noopener" aria-label="Website" data-tip="Website">{% include icon.html name='website' %}</a>{% endif %}
+      {% if include.code %}<a class="rs-icon" href="{{ include.code }}" target="_blank" rel="noopener" aria-label="Code" data-tip="Code">{% include icon.html name='code' %}</a>{% endif %}
+      {% if include.video_external %}<a class="rs-icon" href="{{ include.video_external }}" target="_blank" rel="noopener" aria-label="Video" data-tip="Video">{% include icon.html name='video' %}</a>{% endif %}
+      {% if include.dataset %}<a class="rs-icon" href="{{ include.dataset }}" target="_blank" rel="noopener" aria-label="Dataset" data-tip="Dataset">{% include icon.html name='dataset' %}</a>{% endif %}
+      {% if include.other_text and include.other_link %}<a class="rs-icon" href="{{ include.other_link }}" target="_blank" rel="noopener" aria-label="{{ include.other_text }}" data-tip="{{ include.other_text }}">{% include icon.html name='link' %}</a>{% endif %}
+    </p>
 
     {% if include.abstract %}
-      <div class="pub-abstract" id="abs-{{ include.id }}">{{ include.abstract }}</div>
+      <p class="rs-abstract" id="abs-{{ include.id }}">{{ include.abstract }}</p>
     {% endif %}
   </div>
-</div>
+</article>

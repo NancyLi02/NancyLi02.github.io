@@ -1,0 +1,28 @@
+{% comment %}
+The 16:9 thumbnail of a research entry (used by pub_card.html and proj_card.html).
+Parameters:
+- title (for the labels)
+- video (optional: YouTube embed URL or a local .mp4)
+- video_external (optional: the video's own page; the thumbnail links to it)
+- thumb (optional: still image shown for a YouTube video; a click opens the player, see /assets/js/research.js)
+- img, img_alt (optional: a figure, when there is no video)
+{% endcomment %}
+{% assign v = include.video | downcase %}
+{% if include.video and include.thumb %}
+  <a class="rs-thumb rs-thumb--play" href="{{ include.video_external | default: include.video }}" data-embed="{{ include.video }}" target="_blank" rel="noopener" aria-label="Play the video: {{ include.title | escape }}">
+    <img src="{{ include.thumb }}" alt="" loading="lazy">
+    <span class="rs-play" aria-hidden="true"></span>
+  </a>
+{% elsif v contains 'youtube.com' or v contains 'youtu.be' or v contains 'embed' %}
+  <div class="rs-thumb">
+    <iframe src="{{ include.video }}" title="Video: {{ include.title | escape }}" loading="lazy" allowfullscreen></iframe>
+  </div>
+{% elsif include.video %}
+  <div class="rs-thumb">
+    <video src="{{ include.video }}" controls playsinline preload="metadata"></video>
+  </div>
+{% elsif include.img %}
+  <div class="rs-thumb">
+    <img src="{{ include.img }}" alt="{{ include.img_alt | default: 'figure' }}" loading="lazy">
+  </div>
+{% endif %}

@@ -4,6 +4,10 @@ _site/
 .jekyll-metadata
 .sass-cache/
 
+# Map generator: packages and downloaded outlines (tools/worldmap/README.md)
+tools/worldmap/node_modules/
+tools/worldmap/data/
+
 # OS / editor cruft
 .DS_Store
 

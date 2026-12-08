@@ -1,0 +1,57 @@
+---
+layout: cover
+permalink: /
+description: "Nan Li is a Ph.D. student in Robotics at Georgia Tech working on multi-robot systems."
+---
+
+<div class="cv-wrap">
+  <section class="cv-hero">
+    <p class="cv-label">Ph.D. Student &middot; Robotics &middot; Georgia Tech</p>
+    <h1 class="cv-name">
+      <button type="button" class="cv-flip" aria-pressed="false" title="Click to turn my name over">
+        <span class="cv-flip__card">
+          <span class="cv-flip__face cv-flip__face--en">Nan Li</span>
+          <span class="cv-flip__face cv-flip__face--zh" lang="zh-Hans" aria-hidden="true">黎楠</span>
+        </span>
+      </button>
+    </h1>
+    <p class="cv-lead">My ultimate goal is to make <span class="cv-nobr">multi-robot</span> collaboration <strong>fully decentralized, highly efficient, and intelligent</strong>, and to integrate <span class="cv-nobr">multi-robot</span> systems into human life.</p>
+    <p class="cv-links">
+      <a class="cv-link cv-link--main" href="/about/">About me {% include icon.html name='arrow' %}</a>
+      <a class="cv-link" href="/research/">Research</a>
+      <a class="cv-link" href="/cv/">CV</a>
+      <a class="cv-link" href="/contact/">Contact</a>
+    </p>
+  </section>
+
+  <section class="cv-reel" aria-label="Selected work">
+    <div class="cv-reel__head">
+      <span>Selected work</span>
+      <a href="/research/">All research {% include icon.html name='arrow' %}</a>
+    </div>
+    <div class="cv-reel__viewport">
+      <ul class="cv-reel__track">
+        {% comment %} The row is written twice so that it can drift without a seam; the copy is hidden from assistive technology. {% endcomment %}
+        {% for pass in (1..2) %}
+          {% for w in site.data.work %}
+            <li class="cv-tile"{% if pass == 2 %} aria-hidden="true"{% endif %}>
+              <a href="{{ w.url }}"{% if pass == 2 %} tabindex="-1"{% endif %}>
+                <div class="cv-tile__media">
+                  {% if w.video %}
+                    <video src="{{ w.video }}" poster="{{ w.poster }}" muted loop playsinline autoplay preload="metadata"></video>
+                  {% else %}
+                    <img src="{{ w.img }}" alt="" loading="lazy">
+                  {% endif %}
+                </div>
+                <p class="cv-tile__title">{{ w.title }}</p>
+                <p class="cv-tile__meta">{{ w.meta }}</p>
+              </a>
+            </li>
+          {% endfor %}
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+</div>
+
+<script src="/assets/js/cover.js?v=1" defer></script>

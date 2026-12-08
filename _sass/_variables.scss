@@ -13,8 +13,10 @@ $paragraph-indent           : false; // true, false (default)
 $indent-var                 : 1.3em;
 
 /* system typefaces */
-$serif                      : Georgia, Times, serif;
-$sans-serif                 : -apple-system, ".SFNSText-Regular", "San Francisco", "Roboto", "Segoe UI", "Helvetica Neue", "Lucida Grande", Arial, sans-serif;
+/* One typeface for the whole site: --font is set in /assets/css/custom.css; the system stack is the fallback. */
+$system-serif               : Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+$serif                      : var(--font, #{$system-serif});
+$sans-serif                 : var(--font, #{$system-serif});
 $monospace                  : Monaco, Consolas, "Lucida Console", monospace;
 
 /* sans serif typefaces */

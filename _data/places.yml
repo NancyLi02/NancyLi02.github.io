@@ -1,0 +1,56 @@
+# Places on the Life page's map (_pages/life.md), by country. Everything here is lit on the map; the rest stays dim.
+#   zoom    the close-up the map moves to for this country: an id of _data/map_regions.json (optional);
+#           a place outside its country's close-up says zoom: world
+#   areas   provinces lit as a whole: their names as in Natural Earth (admin 1, 50 m). An entry written
+#           { area: Name, label: false } is lit without its name on the map; { area: Name, at: [lat, lon] } moves
+#           the name from the middle of the province.
+#   places  points of light: name (written beside the light in the close-up), lat/lon in degrees (north and east
+#           positive), label (side of the name: right by default, left, top, bottom), glow (radius of the lit land in
+#           degrees, 1.3 by default), photos (files in /images/: a place with photos opens a photo card)
+# The map is a drawing made from this file: after changing areas, places or close-ups draw it again
+# (tools/worldmap/README.md).
+- country: United States
+  zoom: us
+  places:
+    - { name: Atlanta, lat: 33.749, lon: -84.388, label: left, photos: [4.jpg] }
+    - { name: Great Smoky Mountains, lat: 35.611, lon: -83.489 }
+    - { name: Orlando, lat: 28.47, lon: -81.47, photos: [olando1.jpg] }
+    - { name: Los Angeles, lat: 34.052, lon: -118.244, label: left }
+    - { name: San Francisco, lat: 37.775, lon: -122.419, label: left }
+    - { name: California, lat: 36.5, lon: -118.6, photos: [cali1.jpg] }
+    - { name: Hawaii, lat: 19.6, lon: -155.5, zoom: world, glow: 2.2, photos: [HWI1.jpg, HWI2.jpg] }
+
+- country: United Kingdom
+  zoom: uk
+  places:
+    - { name: London, lat: 51.507, lon: -0.128, photos: [UK1.jpg, UK2.jpg] }
+    - { name: Edinburgh, lat: 55.953, lon: -3.188 }
+
+- country: China
+  zoom: china
+  areas:
+    - { area: Sichuan, label: false }
+    - { area: Yunnan, at: [23.9, 102.6] }
+    - Henan
+    - Zhejiang
+    - Jiangsu
+    - Shandong
+    - Jilin
+    - Liaoning
+    - Heilongjiang
+    - Guangdong
+    - Hunan
+    - Hubei
+    - Shaanxi
+    - Chongqing
+  places:
+    - { name: Western Sichuan, lat: 30.0, lon: 100.3, label: left, photos: [1.jpg, 2.jpg] }
+    - { name: Dali, lat: 25.606, lon: 100.268, label: left, photos: [3.jpg] }
+    - { name: Sanya, lat: 18.253, lon: 109.512, photos: [5.jpg] }
+    - { name: Shanghai, lat: 31.23, lon: 121.474 }
+    - { name: Beijing, lat: 39.904, lon: 116.407, label: left }
+    - { name: Hong Kong, lat: 22.32, lon: 114.17 }
+
+- country: Singapore
+  places:
+    - { name: Singapore, lat: 1.29, lon: 103.85, glow: 2.2, photos: [SG1.jpg, SG2.jpg] }
